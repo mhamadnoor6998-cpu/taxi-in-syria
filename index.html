@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تكسي أبو النور - خدمات توصيل احترافية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        /* الهيدر وشريط التنقل */
+        header {
+            background-color: #1a1a1a;
+            color: #fff;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #ffcc00;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffcc00;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffcc00;
+        }
+
+        /* القسم الرئيسي للموقع */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://unsplash.com') no-repeat center center/cover;
+            height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #ffcc00;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        /* أزرار التواصل والسيرفر */
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-call {
+            background-color: #ffcc00;
+            color: #1a1a1a;
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(255, 204, 0, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: #fff;
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn-call:hover, .btn-whatsapp:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        /* قسم نموذج الحجز الإلكتروني */
+        .booking-section {
+            padding: 60px 20px;
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .booking-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fdfdfd;
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 5px solid #ffcc00;
+        }
+
+        .booking-container h2 {
+            margin-bottom: 25px;
+            font-size: 28px;
+            color: #1a1a1a;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        .form-group input, .form-group select {
+            width: 100px;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #ffcc00;
+            box-shadow: 0 0 5px rgba(255, 204, 0, 0.5);
+        }
+
+        .btn-submit {
+            background-color: #1a1a1a;
+            color: #ffcc00;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #ffcc00;
+            color: #1a1a1a;
+        }
+
+        /* قسم معرض الصور */
+        .gallery {
+            padding: 60px 20px;
+            background-color: #f1f1f1;
+            text-align: center;
+        }
+
+        .gallery h2 {
+            margin-bottom: 40px;
+            font-size: 32px;
+        }
+
+        .gallery-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-grid img {
+            width: 350px;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* الفوتر */
+        footer {
+            background-color: #1a1a1a;
+            color: #aaa;
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 4px solid #ffcc00;
+        }
+
+        footer p { margin-bottom: 10px; }
+        footer a { color: #ffcc00; text-decoration: none; font-weight: bold; }
+
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; flex-direction: column; gap: 10px; }
+            .hero h1 { font-size: 30px; }
+            .gallery-grid img { width: 100%; }
+            .booking-container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="logo">🚖 تكسي أبو النور</div>
+        <nav class="nav-links">
+            <a href="#">الرئيسية</a>
+            <a href="#booking">طلب تكسي</a>
+            <a href="#gallery">سياراتنا</a>
+        </nav>
+    </header>
+
+    <!-- الواجهة الرئيسية -->
+    <section class="hero">
+        <h1>مشوارك آمن وسريع مع <span>تكسي أبو النور</span></h1>
+        <p>نوفر لك خدمة التوصيل على مدار 24 ساعة بأحدث السيارات وأفضل السائقين.</p>
+        <div class="cta-buttons">
+            <a href="tel:0933008598" class="btn-call">📞 اتصل الآن</a>
+            <a href="https://wa.me" target="_blank" class="btn-whatsapp">💬 راسلنا واتساب</a>
+        </div>
+    </section>
+
+    <!-- نموذج الحجز الإلكتروني -->
+    <section class="booking-section" id="booking">
+        <div class="booking-container">
+            <h2>🚖 احجز مشوارك الآن أونلاين</h2>
+            <form id="taxiForm">
+                <div class="form-group">
+                    <label for="name">الاسم الكريم:</label>
+                    <input type="text" id="name" required placeholder="أدخل اسمك الكامل">
+                </div>
+                <div class="form-group">
+                    <label for="phone">رقم الموبايل:</label>
+                    <input type="tel" id="phone" required placeholder="مثال: 0933008598">
+                </div>
+                <div class="form-group">
+                    <label for="pickup">مكان الانطلاق (العنوان الحالي):</label>
+                    <input type="text" id="pickup" required placeholder="المنطقة، اسم الشارع أو المعلم">
+                </div>
+                <div class="form-group">
+                    <label for="dropoff">الوجهة (المكان المتوجه إليه):</label>
+                    <input type="text" id="dropoff" required placeholder="المنطقة أو المدينة المستهدفة">
+                </div>
+                <button type="submit" class="btn-submit">تأكيد طلب الحجز</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- معرض الصور -->
+    <section class="gallery" id="gallery">
+        <h2>أسطول سياراتنا وخدماتنا</h2>
+        <div class="gallery-grid">
+            <img src="https://unsplash.com" alt="تكسي">
+            <img src="https://unsplash.com" alt="توصيل">
+            <img src="https://unsplash.com" alt="سائق">
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <p>جميع الحقوق محفوظة © تكسي أبو النور</p>
+        <p>للتواصل الفوري: <a href="tel:0933008598">0933008598</a> | <a href="https://wa.me" target="_blank">واتساب</a></p>
+    </footer>
+
+    <!-- سكربت بسيط لإظهار رسالة عند ضغط زر الحجز -->
+    <script>
+        document.getElementById('taxiForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('تم استلام طلبك بنجاح يا فندم! كابتن تكسي أبو النور سيتصل بك خلال دقائق لتأكيد الحجز.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
